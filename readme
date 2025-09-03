@@ -1,3 +1,85 @@
+├── attacks/                 # 16 أسلوب هجوم
+│   ├── __init__.py
+│   ├── base_attack.py
+│   ├── badnets.py
+│   ├── blended.py
+│   ├── blind.py
+│   ├── bppattack.py
+│   ├── ctrl.py
+│   ├── ftrojan.py
+│   ├── input_aware.py
+│   ├── lc.py
+│   ├── lf.py
+│   ├── lira.py
+│   ├── poisonink.py
+│   ├── refool.py
+│   ├── sig.py
+│   ├── ssba.py
+│   ├── trojannn.py
+│   └── wanet.py
+├── defenses/               # 28 أسلوب دفاع
+│   ├── __init__.py
+│   ├── base_defense.py
+│   ├── abl.py
+│   ├── ac.py
+│   ├── anp.py
+│   ├── clp.py
+│   ├── d_br.py
+│   ├── d_st.py
+│   ├── dbd.py
+│   ├── ep.py
+│   ├── bnp.py
+│   ├── fp.py
+│   ├── ft.py
+│   ├── ft_sam.py
+│   ├── i_bau.py
+│   ├── mcr.py
+│   ├── nab.py
+│   ├── nad.py
+│   ├── nc.py
+│   ├── npd.py
+│   ├── rnp.py
+│   ├── sau.py
+│   ├── ss.py
+│   ├── strip.py
+│   ├── beatrix.py
+│   ├── scan.py
+│   ├── spectre.py
+│   ├── agpd.py
+│   ├── sentinet.py
+│   └── teco.py
+├── models/                 # 7 نماذج
+│   ├── __init__.py
+│   ├── model_factory.py
+│   ├── preact_resnet.py
+│   ├── vgg.py
+│   ├── densenet.py
+│   ├── mobilenet.py
+│   ├── efficientnet.py
+│   ├── convnext.py
+│   └── vit.py
+├── datasets/               # 4 مجموعات بيانات
+│   ├── __init__.py
+│   ├── dataset_loader.py
+│   ├── cifar.py
+│   ├── gtsrb.py
+│   └── tiny_imagenet.py
+├── utils/                  # أدوات مساعدة
+│   ├── __init__.py
+│   ├── helpers.py
+│   ├── metrics.py
+│   └── visualization.py
+├── experiments/            # تجارب متنوعة
+│   ├── __init__.py
+│   ├── base_experiment.py
+│   ├── attack_experiment.py
+│   ├── defense_experiment.py
+│   └── combined_experiment.py
+├── app.py                  # تطبيق Streamlit الرئيسي
+├── requirements.txt        # المتطلبات
+└── README.md               # توثيق المشروع
+
+
 streamlit run backdoor_app.py
 python custom_experiment.py
 streamlit run app.py
