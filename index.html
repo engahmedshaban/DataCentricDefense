@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أساليب الهجوم والدفاع ضد الباب الخلفي في الذكاء الاصطناعي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .description {
+            color: #555;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            background: #1a2a6c;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .filter-btn:hover {
+            background: #fdbb2d;
+            color: #333;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .filter-btn.active {
+            background: #fdbb2d;
+            color: #333;
+            box-shadow: 0 0 15px rgba(253, 187, 45, 0.8);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            padding: 20px;
+            color: white;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .attack .card-header {
+            background: linear-gradient(90deg, #b21f1f, #fdbb2d);
+        }
+
+        .defense .card-header {
+            background: linear-gradient(90deg, #1a2a6c, #2a3a7c);
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .method-type {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .attack .method-type {
+            background: #b21f1f;
+        }
+
+        .defense .method-type {
+            background: #1a2a6c;
+        }
+
+        .method-name {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .method-details {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .datasets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .dataset {
+            padding: 5px 12px;
+            background: #e9ecef;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #495057;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>أساليب الهجوم والدفاع ضد الباب الخلفي في الذكاء الاصطناعي</h1>
+            <p class="description">
+                هذا الكتالوج يعرض 16 أسلوب هجوم و 28 أسلوب دفاع/كشف ضد الباب الخلفي في نماذج التعلم العميق، مع إمكانية التصفية حسب النوع ومجموعات البيانات المستخدمة.
+            </p>
+        </header>
+
+        <div class="controls">
+            <button class="filter-btn active" data-filter="all">عرض الكل</button>
+            <button class="filter-btn" data-filter="attack">أساليب الهجوم (16)</button>
+            <button class="filter-btn" data-filter="defense">أساليب الدفاع (28)</button>
+            <button class="filter-btn" data-filter="CIFAR-10">CIFAR-10</button>
+            <button class="filter-btn" data-filter="CIFAR-100">CIFAR-100</button>
+            <button class="filter-btn" data-filter="GTSRB">GTSRB</button>
+            <button class="filter-btn" data-filter="Tiny ImageNet">Tiny ImageNet</button>
+        </div>
+
+        <div class="cards-container" id="methods-cards">
+            <!-- سيتم ملء هذا القسم بالبطاقات عبر JavaScript -->
+        </div>
+
+        <div class="footer">
+            <p>تم إنشاء هذا الكتالوج لعرض طرق الهجوم والدفاع ضد الباب الخلفي في نماذج الذكاء الاصطناعي</p>
+        </div>
+    </div>
+
+    <script>
+        // بيانات أساليب الهجوم
+        const attackMethods = [
+            { name: "BadNets", description: "أحد أوائل هجمات الباب الخلفي على الشبكات العصبية، حيث يتم حقن عينات خبيثة مع نمط ثابت خلال التدريب.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "Blended", description: "يهجم هذا الأسلوب بدمج نمط خفي مع الصور التدريبية باستخدام معامل خلط.", datasets: ["CIFAR-10", "CIFAR-100", "Tiny ImageNet"] },
+            { name: "Blind", description: "هجوم باب خلفي لا يتطلب تعديلاً على عملية التدريب أو الوصول إلى بيانات التدريب.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "BppAttack", description: "هجوم يحقق كفاءة عالية مع الحفاظ على جودة الصورة باستخدام تقنيات الضغط.", datasets: ["CIFAR-10", "ImageNet"] },
+            { name: "CTRL", description: "هجوم باب خلفي يستخدم تعلم التعزيز للعثور على أنماط مثالية للهجوم.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "FTrojan", description: "يهاجم هذا الأسلوب نماذج التعلم العميق من خلال التلاعب في المعاملات الداخلية للنموذج.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "Input-aware", description: "يولد هذا الهجوم محفزات هجومية مختلفة لكل عينة إدخال، مما يجعله أكثر تمويهاً.", datasets: ["CIFAR-10", "Tiny ImageNet"] },
+            { name: "LC", description: "هجوم باب خلفي باستخدام التغييرات ذات التكلفة المنخفضة في مساحة الميزات.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "LF", description: "هجوم يعتمد على التعديلات في مجال التردد لإدخال الباب الخلفي.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "LIRA", description: "هجوم خفي يعتمد على التلاعب في أبعاد محددة من تمثيل البيانات.", datasets: ["CIFAR-10", "ImageNet"] },
+            { name: "PoisonInk", description: "يستخدم هذا الهجوم أنماطاً تشبه الحبر السري لإدخال الباب الخلفي.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "ReFool", description: "هجوم باب خلفي يقاوم بفعالية آليات الدفاع باستخدام أنماط خادعة.", datasets: ["CIFAR-10", "Tiny ImageNet"] },
+            { name: "SIG", description: "يستخدم إشارات خفية يتم إضافتها إلى بيانات التدريب لتنشيط الباب الخلفي.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "SSBA", description: "هجوم خفي للغاية باستخدام أنماط ضوضاء طفيفة لا يمكن اكتشافها بسهولة.", datasets: ["CIFAR-10", "ImageNet"] },
+            { name: "TrojanNN", description: "هجوم يزرع أبواباً خلفية في الشبكات العصبية عن طريق التلاعب في الأوزان.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "WaNet", description: "يستخدم تحريفاً هندسياً طفيفاً لإنشاء أبواب خلفية يصعب اكتشافها.", datasets: ["CIFAR-10", "CIFAR-100", "Tiny ImageNet"] }
+        ];
+
+        // بيانات أساليب الدفاع
+        const defenseMethods = [
+            { name: "ABL", description: "يزيل هذا الأسلوب العينات السامة من بيانات التدريب باستخدام تحليل السلوك.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "AC", description: "يتحقق من التناسق بين تنبؤات النموذج على العينات الطبيعية والمشوهة.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "ANP", description: "يستخدم تحليلاً متقدماً للأنماط لاكتشاف الأنماط الخبيثة في النموذج.", datasets: ["CIFAR-10", "Tiny ImageNet"] },
+            { name: "CLP", description: "يطبق تقنيات تنقية على بيانات التدريب لإزالة المحفزات الخبيثة.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "D-BR", description: "يدرس سلوك النموذج على بيانات مُعدلة لاكتشاف الأنماط المشبوهة.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "D-ST", description: "يحلل استجابة النموذج للتحولات المكانية لاكتشاف الأنماط الخبيثة.", datasets: ["CIFAR-10", "ImageNet"] },
+            { name: "DBD", description: "يطبق كشفاً قائماً على العمق لتحليل هيكل النموذج لاكتشاف التلاعب.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "EP", description: "يقيّم أداء النموذج على مجموعة اختبار مصممة خصيصاً للكشف عن الأبواب الخلفية.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "BNP", description: "يستخدم تحليلاً إحصائياً متقدماً للكشف عن الأنماط غير الطبيعية في النموذج.", datasets: ["CIFAR-10", "Tiny ImageNet"] },
+            { name: "FP", description: "يطبق تصفية على معاملات النموذج لإزالة التأثيرات الخبيثة.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "FT", description: "يستخدم ضبطاً دقيقاً انتقائياً لإزالة تأثير الباب الخلفي مع الحفاظ على الأداء.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "FT-SAM", description: "يجمع بين الضبط الدقيق وتقنيات التحسين المتقدمة لإزالة الأبواب الخلفية.", datasets: ["CIFAR-10", "ImageNet"] },
+            { name: "I-BAU", description: "يطبق خوارزميات تحديث متقدمة لعكس تأثير الهجمات الخبيثة.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "MCR", description: "يحسب معدل تصنيف النموذج على بيانات مُعدلة لاكتشاف السلوك المشبوه.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "NAB", description: "يحلل نشاط الخلايا العصبية لاكتشاف الأنماط غير الطبيعية المرتبطة بالأبواب الخلفية.", datasets: ["CIFAR-10", "Tiny ImageNet"] },
+            { name: "NAD", description: "يكتشف الانحرافات في تنشيط الخلايا العصبية التي قد تشير إلى وجود أبواب خلفية.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "NC", description: "يفحص اكتمال الشبكة العصبية لاكتشاف التغييرات غير المصرح بها.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "NPD", description: "يطبق كشفاً استباقياً على الشبكة العصبية لمنع هجمات الباب الخلفي.", datasets: ["CIFAR-10", "ImageNet"] },
+            { name: "RNP", description: "يعيد هيكلة معاملات الشبكة العصبية لإزالة التأثيرات الخبيثة.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "SAU", description: "يستخدم التحديث الانتقائي للوزن للحفاظ على الأداء مع إزالة الأبواب الخلفية.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "SS", description: "يطبق تحليلاً طيفياً على النموذج لاكتشاف الأنماط الخبيثة.", datasets: ["CIFAR-10", "Tiny ImageNet"] },
+            { name: "STRIP", description: "يكشف الأبواب الخلفية من خلال تحليل استجابة النموذج للعينات المُعدلة.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "BEATRIX", description: "نظام متقدم لتحليل سلوك النموذج لاكتشاف الانحرافات المرتبطة بالأبواب الخلفية.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "SCAN", description: "يفحص بنية النموذج باستخدام تحليل شبكي متقدم للكشف عن التلاعب.", datasets: ["CIFAR-10", "ImageNet"] },
+            { name: "SPECTRE", description: "يستخدم تقنيات تحليل طيفي متقدمة لاكتشاف الأنماط الخبيثة في النموذج.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "AGPD", description: "يطبق كشفاً متقدماً يعتمد على التدرج للكشف عن الأبواب الخلفية.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "SentiNet", description: "يستخدم تحليلاً بصرياً لاكتشاف المناطق الحساسة في الصور التي قد تحتوي على محفزات هجوم.", datasets: ["CIFAR-10", "Tiny ImageNet"] },
+            { name: "TeCo", description: "يطبق فحوصات تناسق على النموذج خلال التدريب لاكتشاف السلوك المشبوه.", datasets: ["CIFAR-10", "CIFAR-100"] }
+        ];
+
+        // دالة لعرض البطاقات
+        function renderCards(filter = "all") {
+            const container = document.getElementById("methods-cards");
+            container.innerHTML = "";
+
+            // إذا كان الفلتر هو "all" أو "attack"، نعرض هجمات
+            if (filter === "all" || filter === "attack") {
+                attackMethods.forEach(method => {
+                    if (filter === "all" || filter === "attack" || method.datasets.includes(filter)) {
+                        const card = createCard(method, "attack");
+                        container.appendChild(card);
+                    }
+                });
+            }
+
+            // إذا كان الفلتر هو "all" أو "defense"، نعرض دفاعات
+            if (filter === "all" || filter === "defense") {
+                defenseMethods.forEach(method => {
+                    if (filter === "all" || filter === "defense" || method.datasets.includes(filter)) {
+                        const card = createCard(method, "defense");
+                        container.appendChild(card);
+                    }
+                });
+            }
+        }
+
+        // دالة لإنشاء بطاقة
+        function createCard(method, type) {
+            const card = document.createElement("div");
+            card.className = `card ${type}`;
+
+            const header = document.createElement("div");
+            header.className = "card-header";
+            header.textContent = method.name;
+
+            const body = document.createElement("div");
+            body.className = "card-body";
+
+            const typeBadge = document.createElement("div");
+            typeBadge.className = "method-type";
+            typeBadge.textContent = type === "attack" ? "هجوم" : "دفاع";
+
+            const name = document.createElement("h3");
+            name.className = "method-name";
+            name.textContent = method.name;
+
+            const description = document.createElement("p");
+            description.className = "method-details";
+            description.textContent = method.description;
+
+            const datasetsTitle = document.createElement("p");
+            datasetsTitle.textContent = "مجموعات البيانات:";
+            datasetsTitle.style.fontWeight = "bold";
+            datasetsTitle.style.marginBottom = "10px";
+
+            const datasetsContainer = document.createElement("div");
+            datasetsContainer.className = "datasets";
+
+            method.datasets.forEach(dataset => {
+                const datasetEl = document.createElement("span");
+                datasetEl.className = "dataset";
+                datasetEl.textContent = dataset;
+                datasetsContainer.appendChild(datasetEl);
+            });
+
+            body.appendChild(typeBadge);
+            body.appendChild(name);
+            body.appendChild(description);
+            body.appendChild(datasetsTitle);
+            body.appendChild(datasetsContainer);
+
+            card.appendChild(header);
+            card.appendChild(body);
+
+            return card;
+        }
+
+        // إضافة event listeners لأزرار التصفية
+        document.querySelectorAll(".filter-btn").forEach(button => {
+            button.addEventListener("click", function() {
+                document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+                this.classList.add("active");
+                renderCards(this.getAttribute("data-filter"));
+            });
+        });
+
+        // التهيئة الأولية
+        document.addEventListener("DOMContentLoaded", function() {
+            renderCards();
+        });
+    </script>
+</body>
+</html>

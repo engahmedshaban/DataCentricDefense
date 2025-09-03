@@ -1,0 +1,11 @@
+{
+  "experiment_name": "comprehensive_test_attack",
+  "start_time": "2025-09-02T00:50:04.551457",
+  "device": "cpu",
+  "experiment_dir": "./experiments\\comprehensive_test_attack_20250902_005004",
+  "model": "PreActResNet18",
+  "attack_method": "BadNets",
+  "dataset": "CIFAR-10",
+  "batch_size": 64,
+  "attack_params": {}
+}

@@ -1,0 +1,23 @@
+streamlit run backdoor_app.py
+python custom_experiment.py
+streamlit run app.py
+python run_experiments.py
+# نظام الهجوم والدفاع ضد الباب الخلفي في الذكاء الاصطناعي
+
+هذا المشروع يوفر نظامًا متكاملاً لدراسة وتحليل أساليب الهجوم والدفاع ضد الباب الخلفي في نماذج التعلم العميق.
+
+## المميزات
+
+- **16 أسلوب هجوم** مختلف ضد الباب الخلفي
+- **28 أسلوب دفاع** للكشف والتخفيف من الهجمات
+- **7 نماذج عصبية** حديثة (PreAct-ResNet, VGG, DenseNet, MobileNet, EfficientNet, ConvNeXT, ViT)
+- **4 مجموعات بيانات** معيارية (CIFAR-10, CIFAR-100, GTSRB, Tiny ImageNet)
+- واجهة ويب تفاعلية باستخدام Streamlit
+- أدوات متقدمة للتصور وتحليل النتائج
+
+## التثبيت
+
+1. استنساخ المشروع:
+```bash
+git clone <repository-url>
+cd DataCentricDefense

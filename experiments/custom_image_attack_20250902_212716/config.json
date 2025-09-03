@@ -1,0 +1,11 @@
+{
+  "experiment_name": "custom_image_attack",
+  "start_time": "2025-09-02T21:27:16.784539",
+  "device": "cpu",
+  "experiment_dir": "./experiments\\custom_image_attack_20250902_212716",
+  "model": "PreActResNet18",
+  "attack_method": "BadNets",
+  "dataset": "CIFAR-10",
+  "batch_size": 128,
+  "attack_params": {}
+}

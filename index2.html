@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أساليب الهجوم والدفاع ضد الباب الخلفي في الذكاء الاصطناعي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .description {
+            color: #555;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: #1a2a6c;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .tab-btn:hover {
+            background: #fdbb2d;
+            color: #333;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .tab-btn.active {
+            background: #fdbb2d;
+            color: #333;
+            box-shadow: 0 0 15px rgba(253, 187, 45, 0.8);
+        }
+
+        .tab-content {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            padding: 20px;
+            color: white;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .attack .card-header {
+            background: linear-gradient(90deg, #b21f1f, #fdbb2d);
+        }
+
+        .defense .card-header {
+            background: linear-gradient(90deg, #1a2a6c, #2a3a7c);
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .method-type {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .attack .method-type {
+            background: #b21f1f;
+        }
+
+        .defense .method-type {
+            background: #1a2a6c;
+        }
+
+        .method-name {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .method-details {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .datasets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .dataset {
+            padding: 5px 12px;
+            background: #e9ecef;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #495057;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .results-table th, .results-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .results-table thead tr {
+            background-color: #1a2a6c;
+            color: white;
+        }
+
+        .results-table tbody tr:nth-of-type(even) {
+            background-color: #f3f3f3;
+        }
+
+        .results-table tbody tr:last-of-type {
+            border-bottom: 2px solid #1a2a6c;
+        }
+
+        .good-result {
+            background-color: #d4edda !important;
+            color: #155724;
+            font-weight: bold;
+        }
+
+        .bad-result {
+            background-color: #f8d7da !important;
+            color: #721c24;
+        }
+
+        .metric-explanation {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-right: 5px solid #1a2a6c;
+        }
+
+        .metric-explanation h3 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+        }
+
+        .metric-explanation ul {
+            padding-right: 20px;
+        }
+
+        .metric-explanation li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .results-table {
+                font-size: 0.8rem;
+            }
+
+            .results-table th, .results-table td {
+                padding: 8px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>أساليب الهجوم والدفاع ضد الباب الخلفي في الذكاء الاصطناعي</h1>
+            <p class="description">
+                هذا الكتالوج يعرض 16 أسلوب هجوم و 28 أسلوب دفاع/كشف ضد الباب الخلفي في نماذج التعلم العميق، مع إمكانية التصفية حسب النوع ومجموعات البيانات المستخدمة.
+            </p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="methods">عرض الأساليب</button>
+            <button class="tab-btn" data-tab="results">نتائج الأداء</button>
+            <button class="tab-btn" data-tab="metrics">شرح المقاييس</button>
+        </div>
+
+        <div id="methods-tab" class="tab-content active">
+            <div class="controls">
+                <button class="tab-btn active" data-filter="all">عرض الكل</button>
+                <button class="tab-btn" data-filter="attack">أساليب الهجوم (16)</button>
+                <button class="tab-btn" data-filter="defense">أساليب الدفاع (28)</button>
+            </div>
+
+            <div class="cards-container" id="methods-cards">
+                <!-- سيتم ملء هذا القسم بالبطاقات عبر JavaScript -->
+            </div>
+        </div>
+
+        <div id="results-tab" class="tab-content">
+            <h2 style="text-align: center; margin-bottom: 20px; color: #1a2a6c;">نتائج أداء أساليب الدفاع ضد الهجمات</h2>
+
+            <div class="table-responsive">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>أسلوب الدفاع</th>
+                            <th>BadNets (ASR)</th>
+                            <th>Blend (ASR)</th>
+                            <th>WaNet (ASR)</th>
+                            <th>متوسط الدقة النظيفة (CDA)</th>
+                            <th>F1-Score</th>
+                            <th>Recall</th>
+                            <th>Accuracy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>بدون دفاع</td>
+                            <td class="bad-result">99.8%</td>
+                            <td class="bad-result">98.5%</td>
+                            <td class="bad-result">96.2%</td>
+                            <td class="good-result">94.1%</td>
+                            <td>0.92</td>
+                            <td>0.91</td>
+                            <td>0.94</td>
+                        </tr>
+                        <tr>
+                            <td>STRIP</td>
+                            <td class="good-result">10.3%</td>
+                            <td class="good-result">15.2%</td>
+                            <td class="bad-result">88.5%</td>
+                            <td class="good-result">93.8%</td>
+                            <td>0.93</td>
+                            <td>0.92</td>
+                            <td>0.94</td>
+                        </tr>
+                        <tr>
+                            <td>Neural Cleanse</td>
+                            <td class="good-result">2.1%</td>
+                            <td class="good-result">5.7%</td>
+                            <td class="bad-result">60.1%</td>
+                            <td class="good-result">92.5%</td>
+                            <td>0.91</td>
+                            <td>0.90</td>
+                            <td>0.93</td>
+                        </tr>
+                        <tr>
+                            <td>Fine-Pruning</td>
+                            <td class="good-result">1.5%</td>
+                            <td class="good-result">3.2%</td>
+                            <td class="bad-result">55.4%</td>
+                            <td class="good-result">91.0%</td>
+                            <td>0.90</td>
+                            <td>0.89</td>
+                            <td>0.91</td>
+                        </tr>
+                        <tr>
+                            <td>ABL</td>
+                            <td class="good-result">1.8%</td>
+                            <td class="good-result">4.1%</td>
+                            <td class="good-result">12.3%</td>
+                            <td class="good-result">93.2%</td>
+                            <td>0.93</td>
+                            <td>0.92</td>
+                            <td>0.93</td>
+                        </tr>
+                        <tr>
+                            <td>NAD</td>
+                            <td class="good-result">2.5%</td>
+                            <td class="good-result">3.8%</td>
+                            <td class="good-result">15.7%</td>
+                            <td class="good-result">94.0%</td>
+                            <td>0.94</td>
+                            <td>0.93</td>
+                            <td>0.94</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="metric-explanation">
+                <h3>شرح الرموز والمقاييس:</h3>
+                <ul>
+                    <li><strong>ASR (معدل نجاح الهجوم)</strong>: نسبة النجاح في تنشيط الباب الخلفي (كلما قل كان أفضل)</li>
+                    <li><strong>CDA (الدقة على البيانات النظيفة)</strong>: دقة النموذج على البيانات غير المسمومة (كلما ارتفع كان أفضل)</li>
+                    <li><strong>F1-Score</strong>: مقياس يجمع بين الدقة والاستدعاء (كلما ارتفع كان أفضل)</li>
+                    <li><strong>Recall</strong>: نسبة العينات الإيجابية التي تم التعرف عليها correctly (كلما ارتفع كان أفضل)</li>
+                    <li><strong>Accuracy</strong>: الدقة العامة للنموذج في التصنيف (كلما ارتفع كان أفضل)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="metrics-tab" class="tab-content">
+            <h2 style="text-align: center; margin-bottom: 20px; color: #1a2a6c;">مقاييس تقييم أداء النماذج</h2>
+
+            <div class="metric-explanation">
+                <h3>معدل نجاح الهجوم (ASR)</h3>
+                <p>يقيس هذا المقياس فعالية الهجوم من خلال حساب نسبة المرات التي نجح فيها الهجوم في تنشيط الباب الخلفي وتغيير تصنيف النموذج إلى الفئة المستهدفة. القيم المنخفضة تعني دفاعًا أفضل.</p>
+            </div>
+
+            <div class="metric-explanation">
+                <h3>الدقة على البيانات النظيفة (CDA)</h3>
+                <p>تقيس دقة النموذج على البيانات الطبيعية غير المسمومة. من المهم أن يحافظ أسلوب الدفاع على دقة عالية على البيانات النظيفة بينما يقلل من فعالية الهجوم.</p>
+            </div>
+
+            <div class="metric-explanation">
+                <h3>مقياس F1</h3>
+                <p>هو متوسط توافقي بين الدقة والاستدعاء. يعتبر مقياسًا جيدًا عندما يكون هناك عدم توازن في الفئات، ويتراوح بين 0 (أسوأ أداء) و 1 (أفضل أداء).</p>
+            </div>
+
+            <div class="metric-explanation">
+                <h3>الاستدعاء (Recall)</h3>
+                <p>يقيس قدرة النموذج على اكتشاف جميع العينات الإيجابية الحقيقية. الاستدعاء العالي يعني أن النموذج يفوت عددًا قليلاً من العينات الإيجابية.</p>
+            </div>
+
+            <div class="metric-explanation">
+                <h3>الدقة (Accuracy)</h3>
+                <p>تقيس نسبة التوقعات الصحيحة بشكل عام بين جميع التوقعات. هي أبسط مقياس لأداء النموذج ولكنها قد لا تكون كافية في حالات عدم التوازن بين الفئات.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>تم إنشاء هذا الكتالوج لعرض طرق الهجوم والدفاع ضد الباب الخلفي في نماذج الذكاء الاصطناعي</p>
+        </div>
+    </div>
+
+    <script>
+        // بيانات أساليب الهجوم
+        const attackMethods = [
+            { name: "BadNets", description: "أحد أوائل هجمات الباب الخلفي على الشبكات العصبية، حيث يتم حقن عينات خبيثة مع نمط ثابت خلال التدريب.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "Blended", description: "يهجم هذا الأسلوب بدمج نمط خفي مع الصور التدريبية باستخدام معامل خلط.", datasets: ["CIFAR-10", "CIFAR-100", "Tiny ImageNet"] },
+            { name: "Blind", description: "هجوم باب خلفي لا يتطلب تعديلاً على عملية التدريب أو الوصول إلى بيانات التدريب.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "BppAttack", description: "هجوم يحقق كفاءة عالية مع الحفاظ على جودة الصورة باستخدام تقنيات الضغط.", datasets: ["CIFAR-10", "ImageNet"] },
+            { name: "CTRL", description: "هجوم باب خلفي يستخدم تعلم التعزيز للعثور على أنماط مثالية للهجوم.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "FTrojan", description: "يهاجم هذا الأسلوب نماذج التعلم العميق من خلال التلاعب في المعاملات الداخلية للنموذج.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "Input-aware", description: "يولد هذا الهجوم محفزات هجومية مختلفة لكل عينة إدخال، مما يجعله أكثر تمويهاً.", datasets: ["CIFAR-10", "Tiny ImageNet"] },
+            { name: "LC", description: "هجوم باب خلفي باستخدام التغييرات ذات التكلفة المنخفضة في مساحة الميزات.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "LF", description: "هجوم يعتمد على التعديلات في مجال التردد لإدخال الباب الخلفي.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "LIRA", description: "هجوم خفي يعتمد على التلاعب في أبعاد محددة من تمثيل البيانات.", datasets: ["CIFAR-10", "ImageNet"] },
+            { name: "PoisonInk", description: "يستخدم هذا الهجوم أنماطاً تشبه الحبر السري لإدخال الباب الخلفي.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "ReFool", description: "هجوم باب خلفي يقاوم بفعالية آليات الدفاع باستخدام أنماط خادعة.", datasets: ["CIFAR-10", "Tiny ImageNet"] },
+            { name: "SIG", description: "يستخدم إشارات خفية يتم إضافتها إلى بيانات التدريب لتنشيط الباب الخلفي.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "SSBA", description: "هجوم خفي للغاية باستخدام أنماط ضوضاء طفيفة لا يمكن اكتشافها بسهولة.", datasets: ["CIFAR-10", "ImageNet"] },
+            { name: "TrojanNN", description: "هجوم يزرع أبواباً خلفية في الشبكات العصبية عن طريق التلاعب في الأوزان.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "WaNet", description: "يستخدم تحريفاً هندسياً طفيفاً لإنشاء أبواب خلفية يصعب اكتشافها.", datasets: ["CIFAR-10", "CIFAR-100", "Tiny ImageNet"] }
+        ];
+
+        // بيانات أساليب الدفاع
+        const defenseMethods = [
+            { name: "ABL", description: "يزيل هذا الأسلوب العينات السامة من بيانات التدريب باستخدام تحليل السلوك.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "AC", description: "يتحقق من التناسق بين تنبؤات النموذج على العينات الطبيعية والمشوهة.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "ANP", description: "يستخدم تحليلاً متقدماً للأنماط لاكتشاف الأنماط الخبيثة في النموذج.", datasets: ["CIFAR-10", "Tiny ImageNet"] },
+            { name: "CLP", description: "يطبق تقنيات تنقية على بيانات التدريب لإزالة المحفزات الخبيثة.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "D-BR", description: "يدرس سلوك النموذج على بيانات مُعدلة لاكتشاف الأنماط المشبوهة.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "D-ST", description: "يحلل استجابة النموذج للتحولات المكانية لاكتشاف الأنماط الخبيثة.", datasets: ["CIFAR-10", "ImageNet"] },
+            { name: "DBD", description: "يطبق كشفاً قائماً على العمق لتحليل هيكل النموذج لاكتشاف التلاعب.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "EP", description: "يقيّم أداء النموذج على مجموعة اختبار مصممة خصيصاً للكشف عن الأبواب الخلفية.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "BNP", description: "يستخدم تحليلاً إحصائياً متقدماً للكشف عن الأنماط غير الطبيعية في النموذج.", datasets: ["CIFAR-10", "Tiny ImageNet"] },
+            { name: "FP", description: "يطبق تصفية على معاملات النموذج لإزالة التأثيرات الخبيثة.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "FT", description: "يستخدم ضبطاً دقيقاً انتقائياً لإزالة تأثير الباب الخلفي مع الحفاظ على الأداء.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "FT-SAM", description: "يجمع بين الضبط الدقيق وتقنيات التحسين المتقدمة لإزالة الأبواب الخلفية.", datasets: ["CIFAR-10", "ImageNet"] },
+            { name: "I-BAU", description: "يطبق خوارزميات تحديث متقدمة لعكس تأثير الهجمات الخبيثة.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "MCR", description: "يحسب معدل تصنيف النموذج على بيانات مُعدلة لاكتشاف السلوك المشبوه.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "NAB", description: "يحلل نشاط الخلايا العصبية لاكتشاف الأنماط غير الطبيعية المرتبطة بالأبواب الخلفية.", datasets: ["CIFAR-10", "Tiny ImageNet"] },
+            { name: "NAD", description: "يكتشف الانحرافات في تنشيط الخلايا العصبية التي قد تشير إلى وجود أبواب خلفية.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "NC", description: "يفحص اكتمال الشبكة العصبية لاكتشاف التغييرات غير المصرح بها.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "NPD", description: "يطبق كشفاً استباقياً على الشبكة العصبية لمنع هجمات الباب الخلفي.", datasets: ["CIFAR-10", "ImageNet"] },
+            { name: "RNP", description: "يعيد هيكلة معاملات الشبكة العصبية لإزالة التأثيرات الخبيثة.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "SAU", description: "يستخدم التحديث الانتقائي للوزن للحفاظ على الأداء مع إزالة الأبواب الخلفية.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "SS", description: "يطبق تحليلاً طيفياً على النموذج لاكتشاف الأنماط الخبيثة.", datasets: ["CIFAR-10", "Tiny ImageNet"] },
+            { name: "STRIP", description: "يكشف الأبواب الخلفية من خلال تحليل استجابة النموذج للعينات المُعدلة.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "BEATRIX", description: "نظام متقدم لتحليل سلوك النموذج لاكتشاف الانحرافات المرتبطة بالأبواب الخلفية.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "SCAN", description: "يفحص بنية النموذج باستخدام تحليل شبكي متقدم للكشف عن التلاعب.", datasets: ["CIFAR-10", "ImageNet"] },
+            { name: "SPECTRE", description: "يستخدم تقنيات تحليل طيفي متقدمة لاكتشاف الأنماط الخبيثة في النموذج.", datasets: ["CIFAR-10", "CIFAR-100"] },
+            { name: "AGPD", description: "يطبق كشفاً متقدماً يعتمد على التدرج للكشف عن الأبواب الخلفية.", datasets: ["CIFAR-10", "GTSRB"] },
+            { name: "SentiNet", description: "يستخدم تحليلاً بصرياً لاكتشاف المناطق الحساسة في الصور التي قد تحتوي على محفزات هجوم.", datasets: ["CIFAR-10", "Tiny ImageNet"] },
+            { name: "TeCo", description: "يطبق فحوصات تناسق على النموذج خلال التدريب لاكتشاف السلوك المشبوه.", datasets: ["CIFAR-10", "CIFAR-100"] }
+        ];
+
+        // دالة لعرض البطاقات
+        function renderCards(filter = "all") {
+            const container = document.getElementById("methods-cards");
+            container.innerHTML = "";
+
+            // إذا كان الفلتر هو "all" أو "attack"، نعرض هجمات
+            if (filter === "all" || filter === "attack") {
+                attackMethods.forEach(method => {
+                    const card = createCard(method, "attack");
+                    container.appendChild(card);
+                });
+            }
+
+            // إذا كان الفلتر هو "all" أو "defense"، نعرض دفاعات
+            if (filter === "all" || filter === "defense") {
+                defenseMethods.forEach(method => {
+                    const card = createCard(method, "defense");
+                    container.appendChild(card);
+                });
+            }
+        }
+
+        // دالة لإنشاء بطاقة
+        function createCard(method, type) {
+            const card = document.createElement("div");
+            card.className = `card ${type}`;
+
+            const header = document.createElement("div");
+            header.className = "card-header";
+            header.textContent = method.name;
+
+            const body = document.createElement("div");
+            body.className = "card-body";
+
+            const typeBadge = document.createElement("div");
+            typeBadge.className = "method-type";
+            typeBadge.textContent = type === "attack" ? "هجوم" : "دفاع";
+
+            const name = document.createElement("h3");
+            name.className = "method-name";
+            name.textContent = method.name;
+
+            const description = document.createElement("p");
+            description.className = "method-details";
+            description.textContent = method.description;
+
+            const datasetsTitle = document.createElement("p");
+            datasetsTitle.textContent = "مجموعات البيانات:";
+            datasetsTitle.style.fontWeight = "bold";
+            datasetsTitle.style.marginBottom = "10px";
+
+            const datasetsContainer = document.createElement("div");
+            datasetsContainer.className = "datasets";
+
+            method.datasets.forEach(dataset => {
+                const datasetEl = document.createElement("span");
+                datasetEl.className = "dataset";
+                datasetEl.textContent = dataset;
+                datasetsContainer.appendChild(datasetEl);
+            });
+
+            body.appendChild(typeBadge);
+            body.appendChild(name);
+            body.appendChild(description);
+            body.appendChild(datasetsTitle);
+            body.appendChild(datasetsContainer);
+
+            card.appendChild(header);
+            card.appendChild(body);
+
+            return card;
+        }
+
+        // إضافة event listeners لأزرار التبويب
+        document.querySelectorAll(".tab-btn[data-tab]").forEach(button => {
+            button.addEventListener("click", function() {
+                const tabId = this.getAttribute("data-tab");
+
+                // إخفاء جميع المحتويات وإلغاء تنشيط الأزرار
+                document.querySelectorAll(".tab-content").forEach(tab => {
+                    tab.classList.remove("active");
+                });
+                document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                // عرض المحتوى المحدد وتنشيط الزر
+                document.getElementById(`${tabId}-tab`).classList.add("active");
+                this.classList.add("active");
+            });
+        });
+
+        // إضافة event listeners لأزرار التصفية
+        document.querySelectorAll(".tab-btn[data-filter]").forEach(button => {
+            button.addEventListener("click", function() {
+                document.querySelectorAll(".tab-btn[data-filter]").forEach(btn => btn.classList.remove("active"));
+                this.classList.add("active");
+                renderCards(this.getAttribute("data-filter"));
+            });
+        });
+
+        // التهيئة الأولية
+        document.addEventListener("DOMContentLoaded", function() {
+            renderCards();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "experiment_name": "comprehensive_test_defense",
+  "start_time": "2025-09-02T00:50:04.552052",
+  "device": "cpu",
+  "experiment_dir": "./experiments\\comprehensive_test_defense_20250902_005004",
+  "model": "PreActResNet18",
+  "defense_method": "STRIPDefense",
+  "dataset": "CIFAR-10",
+  "batch_size": 64,
+  "defense_params": {}
+}
